@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Computer Science - HL Topics & Enrichment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #c94b4b 0%, #4b134f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #c94b4b;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .difficulty-badge {
+            background: linear-gradient(135deg, #c94b4b 0%, #4b134f 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            background: #fff0f0;
+            padding: 20px;
+            border-left: 4px solid #c94b4b;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .enrichment-note {
+            background: #f3e5f5;
+            border-left: 4px solid #4b134f;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .enrichment-note strong {
+            color: #4b134f;
+        }
+
+        .command-word {
+            display: inline-block;
+            background: #c94b4b;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 8px;
+        }
+
+        .marks {
+            display: inline-block;
+            background: #4b134f;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            float: right;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(201, 75, 75, 0.2);
+            border-color: #c94b4b;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #c94b4b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .context-box {
+            background: #f8f9fa;
+            border-left: 3px solid #4b134f;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        .code-block .keyword {
+            color: #3498db;
+        }
+
+        .code-block .string {
+            color: #2ecc71;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .code-block .number {
+            color: #e67e22;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #c94b4b;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .guidance {
+            background: #fff9e6;
+            border-left: 3px solid #f39c12;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .guidance strong {
+            color: #d68910;
+        }
+
+        .show-answer-btn {
+            background: #c94b4b;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: #4b134f;
+            transform: translateY(-2px);
+        }
+
+        .model-answer {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 4px solid #27ae60;
+            border-radius: 8px;
+        }
+
+        .model-answer.show {
+            display: block;
+        }
+
+        .model-answer-header {
+            font-weight: bold;
+            color: #1e7e34;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .key-points {
+            background: #fff3cd;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .key-points strong {
+            color: #856404;
+        }
+
+        .save-indicator {
+            display: none;
+            color: #27ae60;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .save-indicator.show {
+            display: inline;
+        }
+
+        .action-buttons {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .export-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .export-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .export-btn:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IB Computer Science - HL Topics & Enrichment</h1>
+        <p class="subtitle">Advanced Concepts Beyond Standard Level Syllabus</p>
+        <div style="text-align: center;">
+            <span class="difficulty-badge">🎓 HL / ENRICHMENT - Beyond SL Syllabus</span>
+        </div>
+
+        <div class="intro">
+            <strong>Note:</strong> These questions cover topics from IB CS HL or are enrichment material 
+            beyond the standard SL curriculum. They're intended for students pursuing computer science 
+            further or those interested in deeper understanding. Topics include: concurrency, CPU architecture 
+            details, distributed systems, and advanced algorithms.
+        </div>
+
+        <!-- Question 1: Branch Prediction -->
+        <div class="question-card">
+            <span class="question-number">Question 1</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Modern CPUs use branch prediction to improve performance in pipelined execution. 
+                Explain what branch prediction is, why it's necessary, and the consequence when 
+                a prediction is wrong.
+            </div>
+            <div class="enrichment-note">
+                <strong>Beyond SL:</strong> Branch prediction and pipeline architecture are not in 
+                the SL syllabus. This is CPU microarchitecture detail typically covered in HL or 
+                university computer architecture courses.
+            </div>
+            <textarea id="answer-1" placeholder="Type your answer here..." oninput="autoSave(1)"></textarea>
+            <div class="char-count" id="count-1">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(1)">Show Model Answer</button>
+                <span class="save-indicator" id="save-1">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-1">
+                <div class="model-answer-header">Model Answer:</div>
+                Branch prediction is when the CPU guesses which path a conditional branch (if statement, 
+                loop) will take before the condition is actually evaluated, allowing the instruction 
+                pipeline to continue filling with predicted instructions. This is necessary because modern 
+                pipelined CPUs execute multiple instructions simultaneously, but branches create uncertainty 
+                about which instructions to fetch next - waiting for the condition would stall the pipeline 
+                and waste clock cycles. When a prediction is wrong (misprediction), all speculatively 
+                executed instructions must be flushed from the pipeline and execution restarted from the 
+                correct branch, causing a performance penalty of 10-20 wasted clock cycles.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Definition: predicting branch direction before evaluation (1 mark)</li>
+                        <li>Necessity: keeps pipeline full, avoids stalling (1 mark)</li>
+                        <li>Misprediction consequence: pipeline flush required (1 mark)</li>
+                        <li>Performance impact quantified (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2: Multi-level Cache -->
+        <div class="question-card">
+            <span class="question-number">Question 2</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Explain why modern CPUs use a multi-level cache hierarchy (L1, L2, L3) rather than 
+                just having one large fast cache, addressing physical constraints and performance optimization.
+            </div>
+            <div class="enrichment-note">
+                <strong>Beyond SL:</strong> SL syllabus covers "cache memory" conceptually but not 
+                multi-level hierarchies or the engineering tradeoffs involved.
+            </div>
+            <textarea id="answer-2" placeholder="Type your answer here..." oninput="autoSave(2)"></textarea>
+            <div class="char-count" id="count-2">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(2)">Show Model Answer</button>
+                <span class="save-indicator" id="save-2">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-2">
+                <div class="model-answer-header">Model Answer:</div>
+                A cache hierarchy exists because there's a fundamental size-speed tradeoff in memory 
+                design. L1 cache must be extremely fast (1-2 clock cycles) which requires it to be 
+                physically small (32-64 KB) and close to the CPU cores - larger caches have longer 
+                signal paths causing increased latency. L2 and L3 caches are progressively larger but 
+                slower, creating a gradient where frequently accessed data is in L1, less frequent in 
+                L2, even less in L3. This hierarchy is more effective than one large cache at L1 speeds, 
+                which would be prohibitively expensive (SRAM is costly) and physically impossible due to 
+                speed-of-light constraints on signal propagation across larger distances.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Size-speed tradeoff explained (1 mark)</li>
+                        <li>Physical constraints: larger = slower (1 mark)</li>
+                        <li>Hierarchy provides gradient of speed/capacity (1 mark)</li>
+                        <li>Cost and physical limitations of large fast cache (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3: Race Conditions -->
+        <div class="question-card">
+            <span class="question-number">Question 3</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Two processes need to access a shared counter variable. Explain what a race condition 
+                is, provide a concrete example of how it could occur with counter increment operations, 
+                and outline how a mutex (lock) prevents this problem.
+            </div>
+            <div class="enrichment-note">
+                <strong>HL Topic:</strong> Concurrency, race conditions, and synchronization primitives 
+                are part of the IB CS HL syllabus (Topic 7: Control) but not SL.
+            </div>
+            <textarea id="answer-3" placeholder="Type your answer here..." oninput="autoSave(3)"></textarea>
+            <div class="char-count" id="count-3">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(3)">Show Model Answer</button>
+                <span class="save-indicator" id="save-3">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-3">
+                <div class="model-answer-header">Model Answer:</div>
+                A race condition occurs when the outcome depends on the unpredictable timing of concurrent 
+                processes accessing shared data. For example, if two processes simultaneously try to increment 
+                a counter (initial value 10): both read 10, both calculate 11, both write 11 - the final 
+                value is 11 instead of the expected 12 because the read-modify-write sequence isn't atomic. 
+                A mutex (mutual exclusion lock) prevents this by ensuring only one process can access the 
+                critical section (the counter update code) at a time: a process must acquire the lock before 
+                updating, blocking other processes until it releases the lock, guaranteeing atomic execution.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Definition: timing-dependent outcome in concurrent access (1 mark)</li>
+                        <li>Concrete example showing the problem (1 mark)</li>
+                        <li>Explains non-atomicity of read-modify-write (1 mark)</li>
+                        <li>Mutex solution: enforces one-at-a-time access (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4: ACID vs Eventual Consistency -->
+        <div class="question-card">
+            <span class="question-number">Question 4</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">COMPARE</span>
+                Compare ACID properties in traditional relational databases with eventual consistency 
+                in distributed NoSQL databases. Under what circumstances would each approach be preferable?
+            </div>
+            <div class="enrichment-note">
+                <strong>Beyond SL:</strong> Distributed systems, CAP theorem, and NoSQL consistency 
+                models are not in the IB CS syllabus. This is advanced database theory.
+            </div>
+            <textarea id="answer-4" placeholder="Type your answer here..." oninput="autoSave(4)"></textarea>
+            <div class="char-count" id="count-4">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(4)">Show Model Answer</button>
+                <span class="save-indicator" id="save-4">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-4">
+                <div class="model-answer-header">Model Answer:</div>
+                ACID (Atomicity, Consistency, Isolation, Durability) ensures strong consistency where 
+                all nodes see the same data at the same time, but requires coordination that limits 
+                scalability and availability across distributed systems. Eventual consistency accepts 
+                that different nodes might temporarily have different values but will converge eventually, 
+                prioritizing availability and partition tolerance over immediate consistency (CAP theorem 
+                tradeoff). ACID is essential for financial transactions, inventory systems, or anywhere 
+                inconsistent reads cause serious problems (e.g., double-spending, overselling). Eventual 
+                consistency suits social media, caching, or analytics where temporary inconsistency is 
+                acceptable and massive scale/availability is critical - for example, different users 
+                seeing slightly different like counts briefly is acceptable.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>ACID properties and strong consistency (1 mark)</li>
+                        <li>Eventual consistency and availability tradeoff (1 mark)</li>
+                        <li>ACID use case with justification (1 mark)</li>
+                        <li>Eventual consistency use case with justification (1 mark)</li>
+                        <li>Understanding CAP theorem tradeoff (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5: Microservices Architecture -->
+        <div class="question-card">
+            <span class="question-number">Question 5</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EVALUATE</span>
+                A company must decide between microservices architecture and monolithic architecture 
+                for a new e-commerce platform. Evaluate both approaches considering deployment complexity, 
+                scalability, development team coordination, and failure handling.
+            </div>
+            <div class="enrichment-note">
+                <strong>Beyond SL:</strong> Software architecture patterns like microservices are not 
+                in the IB syllabus. This is industry practice and systems design.
+            </div>
+            <textarea id="answer-5" placeholder="Type your answer here..." oninput="autoSave(5)"></textarea>
+            <div class="char-count" id="count-5">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(5)">Show Model Answer</button>
+                <span class="save-indicator" id="save-5">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-5">
+                <div class="model-answer-header">Model Answer:</div>
+                Microservices split the application into independent services (user service, product 
+                service, payment service) communicating via APIs, enabling independent scaling and 
+                deployment but adding significant complexity in managing distributed systems, inter-service 
+                communication, and data consistency. Monolithic architecture keeps everything in one codebase, 
+                making deployment simpler and testing easier but requiring the entire application to scale 
+                together. For e-commerce, microservices are advantageous with skilled DevOps teams and 
+                need for independent scaling (e.g., search vs checkout), plus better fault isolation (one 
+                service failing doesn't crash everything). However, monolithic suits small teams needing 
+                rapid iteration without distributed systems overhead. The decision depends on team expertise, 
+                scale requirements, and operational maturity.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Microservices: independent scaling/deployment (1 mark)</li>
+                        <li>Microservices: complexity and coordination challenges (1 mark)</li>
+                        <li>Monolithic: simplicity but scaling limitations (1 mark)</li>
+                        <li>Context-dependent recommendation (1 mark)</li>
+                        <li>Understanding tradeoffs comprehensively (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6: Deadlock -->
+        <div class="question-card">
+            <span class="question-number">Question 6</span>
+            <span class="marks">[5 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Explain what deadlock is in concurrent systems, describe the four necessary conditions 
+                for deadlock to occur, and suggest one strategy to prevent deadlock.
+            </div>
+            <div class="enrichment-note">
+                <strong>HL Topic:</strong> Deadlock is part of IB CS HL concurrency topics but not 
+                covered in SL.
+            </div>
+            <textarea id="answer-6" placeholder="Type your answer here..." oninput="autoSave(6)"></textarea>
+            <div class="char-count" id="count-6">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(6)">Show Model Answer</button>
+                <span class="save-indicator" id="save-6">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-6">
+                <div class="model-answer-header">Model Answer:</div>
+                Deadlock occurs when processes are blocked waiting for resources held by each other 
+                in a circular chain, causing all to wait indefinitely. The four necessary conditions 
+                are: (1) Mutual exclusion - resources can only be held by one process at a time, 
+                (2) Hold and wait - processes hold resources while waiting for others, (3) No preemption - 
+                resources can't be forcibly taken, (4) Circular wait - a circular chain of processes 
+                each waiting for resources held by the next. One prevention strategy is to impose a 
+                total ordering on resource acquisition - all processes must request resources in the 
+                same order (e.g., always lock A before B), eliminating the possibility of circular wait 
+                even if other conditions exist.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Definition: circular wait for resources (1 mark)</li>
+                        <li>Four conditions clearly stated (2 marks)</li>
+                        <li>Prevention strategy described (1 mark)</li>
+                        <li>Explains how strategy breaks deadlock (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <h3>Save Your Work</h3>
+            <p>Your answers are automatically saved. Export options:</p>
+            <button class="export-btn" onclick="exportToText()">📄 Export as Text</button>
+            <button class="export-btn" onclick="printAnswers()">🖨️ Print Answers</button>
+            <button class="export-btn" onclick="clearAllAnswers()">🗑️ Clear All Answers</button>
+        </div>
+
+        <div class="footer">
+            IB Computer Science - HL Topics & Enrichment Material (Beyond SL Syllabus)
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            for (let i = 1; i <= 6; i++) {
+                const saved = localStorage.getItem(`cs-hl-enrichment-${i}`);
+                if (saved) {
+                    document.getElementById(`answer-${i}`).value = saved;
+                    updateCharCount(i);
+                }
+            }
+        };
+
+        function autoSave(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            localStorage.setItem(`cs-hl-enrichment-${questionNum}`, answer);
+            updateCharCount(questionNum);
+            const indicator = document.getElementById(`save-${questionNum}`);
+            indicator.classList.add('show');
+            setTimeout(() => indicator.classList.remove('show'), 2000);
+        }
+
+        function updateCharCount(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            const count = answer.length;
+            document.getElementById(`count-${questionNum}`).textContent = 
+                `${count} character${count !== 1 ? 's' : ''}`;
+        }
+
+        function toggleAnswer(questionNum) {
+            const modelAnswer = document.getElementById(`model-${questionNum}`);
+            modelAnswer.classList.toggle('show');
+            const btn = event.target;
+            btn.textContent = modelAnswer.classList.contains('show') ? 
+                'Hide Model Answer' : 'Show Model Answer';
+        }
+
+        function exportToText() {
+            let text = 'IB Computer Science - HL Topics & Enrichment\n';
+            text += '============================================\n\n';
+            for (let i = 1; i <= 6; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    text += `Question ${i}:\n${answer}\n\n`;
+                }
+            }
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ib-cs-hl-enrichment-answers.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function printAnswers() {
+            let printWindow = window.open('', '', 'width=800,height=600');
+            let content = '<html><head><title>IB CS HL/Enrichment Answers</title>';
+            content += '<style>body{font-family:Arial;padding:20px}';
+            content += 'h1{color:#c94b4b}.question{margin-bottom:30px}';
+            content += '.q-num{font-weight:bold;color:#4b134f}</style></head><body>';
+            content += '<h1>IB Computer Science - HL Topics & Enrichment</h1>';
+            for (let i = 1; i <= 6; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    content += `<div class="question"><p class="q-num">Question ${i}:</p>`;
+                    content += `<p>${answer.replace(/\n/g, '<br>')}</p></div>`;
+                }
+            }
+            content += '</body></html>';
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function clearAllAnswers() {
+            if (confirm('Clear all answers? This cannot be undone.')) {
+                for (let i = 1; i <= 6; i++) {
+                    document.getElementById(`answer-${i}`).value = '';
+                    localStorage.removeItem(`cs-hl-enrichment-${i}`);
+                    updateCharCount(i);
+                }
+                alert('All answers cleared!');
+            }
+        }
+    </script>
+</body>
+</html>
+
